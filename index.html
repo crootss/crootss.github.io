@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>crootss | Presentasi spatial 3D dengan CSS murni</title>
-  <meta name="description" content="crootss adalah engine presentasi spatial 3D open source berbasis CSS 3D transforms. Tulis slide di HTML, letakkan di ruang 3D, kamera mengurus sisanya. Tanpa dependency, ±9 KB, ramah SEO, cukup dua tag CDN.">
+  <meta name="description" content="crootss adalah engine presentasi spatial 3D open source berbasis CSS 3D transforms. Tulis slide di HTML, letakkan di ruang 3D, kamera mengurus sisanya. Tanpa dependency, ±12 KB, ramah SEO, cukup dua tag CDN.">
   <link rel="canonical" href="https://crootss.if.co.id/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#ff5a36">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="id_ID">
   <meta property="og:url" content="https://crootss.if.co.id/">
   <meta property="og:title" content="crootss: presentasi spatial 3D dengan CSS murni">
-  <meta property="og:description" content="Tulis slide di HTML, letakkan di ruang 3D, kamera mengurus sisanya. Open source, tanpa dependency, ±9 KB.">
+  <meta property="og:description" content="Tulis slide di HTML, letakkan di ruang 3D, kamera mengurus sisanya. Open source, tanpa dependency, ±12 KB.">
   <meta property="og:image" content="https://crootss.if.co.id/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -85,13 +85,13 @@
 
     <!-- Sampul -->
     <section class="croot-node slide t-1 cover" id="mulai" aria-label="crootss" data-croot-step="1">
-      <p class="tag">Open source · ±9 KB · tanpa dependency</p>
+      <p class="tag">Open source · ±12 KB · tanpa dependency</p>
       <h1>croot<span class="hl">ss</span></h1>
       <p class="lead">Presentasi spatial 3D dengan CSS murni.</p>
       <p class="actions">
         <button class="btn" data-croot-target="#peta">Lihat petanya →</button>
         <a class="btn ghost" href="docs/">Dokumentasi</a>
-        <a class="btn ghost" href="https://github.com/crootss/crootss">GitHub</a>
+        <a class="btn ghost" href="3d/">Demo 3D</a>
       </p>
       <!-- Ilustrasi: kamera terbang di antara slide (animasi di site.css) -->
       <svg class="peta" viewBox="0 0 360 240" aria-hidden="true" focusable="false">
@@ -172,8 +172,8 @@
       <p class="sub">Klik salah satu kartu, atau tekan <kbd>→</kbd> untuk menukik ke dalamnya.</p>
 
       <div class="croot-node card t-1" id="ringan" data-croot-step="3.1">
-        <p class="big">±9 KB</p>
-        <p>CSS + JS minified, tanpa dependency. Tanpa Canvas, WebGL, atau WebAssembly.</p>
+        <p class="big">±12 KB</p>
+        <p>CSS + JS terkompresi, tanpa dependency. Tanpa Canvas, WebGL, atau WebAssembly.</p>
       </div>
       <div class="croot-node card t-3" id="seo" data-croot-step="3.2">
         <p class="big">HTML</p>
@@ -260,6 +260,7 @@
         <tr><td><code>x · y · z</code></td><td>Posisi dalam piksel</td></tr>
         <tr><td><code>rx · ry · rz</code></td><td>Rotasi dalam derajat</td></tr>
         <tr><td><code>scale</code></td><td>Skala node; kamera menyesuaikan</td></tr>
+        <tr><td><code>fragment</code></td><td>Isi muncul per klik</td></tr>
         <tr><td><code>target</code></td><td>Klik → kamera terbang ke selector lain</td></tr>
       </table>
     </section>

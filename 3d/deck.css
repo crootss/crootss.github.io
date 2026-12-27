@@ -1,0 +1,7 @@
+/* Hal khusus demo 3D; layout dan komponennya dari crootss/themes. */
+.parts { margin: 0; padding: 0; list-style: none; font-size: 32px; }
+.parts li { padding: 12px 0; }
+.flow li { cursor: pointer; }
+#susunan .panel { margin-top: 40px; }
+/* Model yang diperbesar melewati kotaknya: pudarkan tepi supaya tidak terpotong keras. */
+#model model-viewer { mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); }

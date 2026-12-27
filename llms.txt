@@ -1,6 +1,6 @@
 # crootss
 
-> crootss adalah engine presentasi spatial 3D open source (GPL-3.0) berbasis CSS 3D transforms murni. Slide ditulis sebagai HTML biasa, diletakkan di ruang 3D lewat atribut `data-croot-*`, lalu kamera (`croot.js`) terbang di antaranya. Tanpa dependency, ±9 KB, tanpa build. Konten tetap teks di DOM, jadi terindeks mesin pencari dan tampil sebagai dokumen biasa saat JavaScript mati.
+> crootss adalah engine presentasi spatial 3D open source (GPL-3.0) berbasis CSS 3D transforms murni. Slide ditulis sebagai HTML biasa, diletakkan di ruang 3D lewat atribut `data-croot-*`, lalu kamera (`croot.js`) terbang di antaranya. Tanpa dependency, ±12 KB terkompresi, tanpa build. Konten tetap teks di DOM, jadi terindeks mesin pencari dan tampil sebagai dokumen biasa saat JavaScript mati.
 
 Halaman https://crootss.if.co.id/ sendiri adalah presentasi crootss. Bahasa utama dokumentasi: Indonesia.
 
@@ -35,7 +35,12 @@ Hal penting:
 - Diagram dan animasi dari tema, murni CSS: SVG `.dg` dengan `.dg-edge` (`dotted`/`dashed`), `.dg-box`, `.dg-label`; animasi `.a-draw` (path `pathLength="1"`), `.a-flow`, `.a-in`, `.a-float`, `.a-spin`, `.a-pulse`, `.a-blink` yang hanya berjalan di node aktif. Alur ke bawah: `.flow.vertical`.
 - Concept map pusat-cabang-detail tanpa menulis koordinat: tulis `peta.json` (`html`, `css`, `peta`, `pusat`, `cabang` berisi `id`, `label`, `detail`), pasang `<!-- peta:garis --><!-- /peta:garis -->` di node big picture, lalu `python3 peta.py peta.json` (https://raw.githubusercontent.com/crootss/crootss/main/tools/peta.py). Alat menulis garis/label SVG ke HTML dan posisi blok desktop+ponsel ke CSS, dan melaporkan TUMPANG/SEMPIT. `--cek` untuk CI (gagal bila belum sesuai, tanpa menulis); bisa dijalankan tanpa menyalin: `curl -s …/peta.py | python3 - peta.json`.
 - Komponen tema lain: `table.matrix` (tabel banyak kolom tetap grid di ponsel), `.card.figure`/`.window.figure` (judul kecil, gambar mengisi kartu), `.byline` dan `.hint` di sampul (penulis/afiliasi dan petunjuk navigasi, ikut alur teks).
-- Catatan pembicara: `<aside class="croot-notes">` di dalam node (tidak tampil di slide). Tombol `P` membuka jendela presenter (catatan, langkah berikutnya, pengatur waktu, jam); jendela utama untuk proyektor.
+- Tata letak 3D otomatis tanpa koordinat: `data-croot-layout="ring|helix|tunnel|stairs|grid"` pada root; slide cukup `data-croot-step`. `Esc` membuka susunan jadi dinding datar (atau big picture bila `data-croot-overview` diisi). `deck.layout(nama)` mengganti saat berjalan.
+- Isi bertahap: `data-croot-fragment` (angka opsional, angka sama muncul bersamaan) pada elemen di dalam node; efek `data-croot-fx="zoom|depth|focus|mark"`. Event `croot:fragment`, properti `deck.fragments` (`{shown, total}`).
+- Model 3D glTF/GLB: muat `croot-model.min.js` dari versi crootss yang sama, tulis `<model-viewer src alt>` di node, dan sudut kamera di node atau fragmen: `data-croot-view="putaran ketinggian jarak"` (mis. `35deg 78deg 9m`), `data-croot-view-target="x y z"`, `data-croot-view-fov`, `data-croot-view-animation`, `data-croot-model="#id"`.
+- Kamera bebas `data-croot-explore`, kemiringan mengikuti mouse `data-croot-tilt="4"`. Tombol panggung: `L` laser, `B` layar hitam, `F` layar penuh.
+- Diagram lapisan isometrik dari tema: `<ol class="layers"><li><b>Judul</b> teks</li>…</ol>` (atas ke bawah).
+- Catatan pembicara: `<aside class="croot-notes">` di dalam node (tidak tampil di slide). Tombol `P` membuka jendela presenter (preview langkah sekarang dan berikutnya, catatan, pengatur waktu, jam); pemantau waktu dari `data-croot-duration` (menit, di root) dan `data-croot-time` (menit, di node); jendela utama untuk proyektor.
 - Cetak/PDF: `Ctrl+P` atau `?print` di URL mencetak satu langkah per halaman 1280×720 sesuai tampilan layar. Tanpa dialog: `?print=pdf` menyiapkan halaman dan memasang `<html data-croot-print="siap">`; `python3 pdf.py folder-slide hasil.pdf` (https://raw.githubusercontent.com/crootss/crootss/main/tools/pdf.py) membuat PDF dengan Chrome/Edge headless.
 - `data-croot-zoom` pada gambar/diagram: ketuk saat node aktif untuk layar penuh (gambar lanskap di ponsel).
 - Tanpa internet: `python3 luring.py folder-slide` (https://raw.githubusercontent.com/crootss/crootss/main/tools/luring.py) membuat `folder-slide-luring/` berisi deck, file CDN dan font di `vendor/`, dan `serve.ps1`; berkas pengembangan dilewati, pola tambahan di `.luringignore`.
@@ -48,6 +53,7 @@ Hal penting:
 - [Pengantar dan mulai cepat](https://crootss.if.co.id/docs/): cara kerja kamera, contoh HTML lengkap
 - [Big picture dan diagram](https://crootss.if.co.id/docs/big-picture/): konvensi presentasi, memilih diagram, kelas diagram dan animasi
 - [Markup dan atribut](https://crootss.if.co.id/docs/markup/): struktur, `data-croot-*`, urutan langkah, node bersarang, posisi lewat CSS
+- [Presentasi 3D](https://crootss.if.co.id/docs/3d/): tata letak otomatis, isi bertahap, model glTF, kamera bebas, diagram lapisan
 - [Navigasi](https://crootss.if.co.id/docs/navigasi/): keyboard, klik, swipe, overview, URL, kamera 3D, mode presenter, cetak/PDF, aksesibilitas
 - [API JavaScript](https://crootss.if.co.id/docs/api/): `croot()`, opsi, method, properti, event, contoh HUD
 - [Kustomisasi CSS](https://crootss.if.co.id/docs/css/): variabel `--croot-*`, class status, tips 3D
@@ -55,6 +61,8 @@ Hal penting:
 - [Menjalankan di komputer](https://crootss.if.co.id/docs/lokal/): server lokal dengan satu perintah, `irm https://crootss.if.co.id/serve.ps1 | iex` (PowerShell) atau `python3 -m http.server 8080`; paket tanpa internet dengan `tools/luring.py`
 - [README library crootss](https://raw.githubusercontent.com/crootss/crootss/main/README.md): instalasi, atribut, navigasi, API, kustomisasi CSS, menjalankan server lokal
 - [README tema crootss](https://raw.githubusercontent.com/crootss/themes/main/README.md): tema poster, gelap, minimal; daftar class (`slide`, `t-1`…`t-8`, `cover`, `split`, `center`, `cols`, `panel`, `card`, `window`, …); membuat tema baru
+- [Contoh deck 3D](https://raw.githubusercontent.com/crootss/crootss.github.io/main/3d/index.html): tata letak ring, model glTF per klik, lapisan (tampil di https://crootss.if.co.id/3d/)
+- [Skill untuk agen AI](https://raw.githubusercontent.com/crootss/crootss/main/skills/crootss/SKILL.md): panduan membuat deck crootss
 - [Contoh deck lengkap (HTML halaman ini)](https://raw.githubusercontent.com/crootss/crootss.github.io/main/index.html): presentasi nyata yang disusun sebagai concept map (pusat, cabang, detail; node `#peta` sebagai big picture), dengan node bersarang, tema, dan HUD
 
 ## Kode sumber

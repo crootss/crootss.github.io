@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo presentasi 3D | crootss</title>
+  <meta name="description" content="Demo crootss: tata letak 3D otomatis, model 3D glTF yang kameranya mengikuti klik, isi bertahap, diagram lapisan isometrik, dan jendela presenter.">
+  <link rel="canonical" href="https://crootss.if.co.id/3d/">
+  <meta name="theme-color" content="#050507">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="crootss">
+  <meta property="og:url" content="https://crootss.if.co.id/3d/">
+  <meta property="og:title" content="Demo presentasi 3D dengan crootss">
+  <meta property="og:description" content="Tata letak 3D otomatis, model glTF, isi bertahap, dan presenter. HTML biasa, tanpa build.">
+  <meta property="og:image" content="https://crootss.if.co.id/og.png">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootss/crootss@v0.7.0/crootss.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootss/themes@v0.7.0/gelap.min.css">
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+
+<main class="croot-viewport" data-croot data-croot-layout="ring" data-croot-tilt="4" data-croot-explore data-croot-duration="8" aria-label="Demo presentasi 3D crootss">
+  <div class="croot-stage">
+
+    <section class="croot-node slide cover t-1" id="mulai" data-croot-step="1">
+      <p class="tag">crootss.if.co.id/3d</p>
+      <h1>ruang</h1>
+      <p class="lead">Slide HTML biasa, disusun <span class="hl">dalam 3D</span>.</p>
+      <p class="hint">→ lanjut · <kbd>Esc</kbd> buka semua slide · seret &amp; gulir untuk menjelajah</p>
+      <aside class="croot-notes"><p>Sambut penonton. Tekan → untuk memutar cincin ke slide berikutnya.</p></aside>
+    </section>
+
+    <section class="croot-node slide t-2" id="isi" data-croot-step="2">
+      <p class="eyebrow"><b>01</b> Isi demo</p>
+      <h2>Empat hal yang bisa kamu tiru.</h2>
+      <ol class="flow">
+        <li data-croot-target="#model"><b>Model</b> Objek glTF yang kameranya ikut alur cerita.</li>
+        <li data-croot-target="#lapisan"><b>Lapisan</b> Diagram isometrik dari daftar biasa.</li>
+        <li data-croot-target="#susunan"><b>Susunan</b> Lima tata letak 3D, satu atribut.</li>
+        <li data-croot-target="#panggung"><b>Panggung</b> Presenter, laser, dan layar hitam.</li>
+      </ol>
+      <aside class="croot-notes"><p>Tiap kotak bisa diklik untuk langsung menuju bagiannya.</p></aside>
+    </section>
+
+    <section class="croot-node slide split t-1" id="model" data-croot-step="3" data-croot-view="35deg 78deg 9m">
+      <div>
+        <p class="eyebrow"><b>02</b> Model 3D</p>
+        <h2>Satu klik, satu sudut pandang.</h2>
+        <ul class="parts">
+          <li data-croot-fragment data-croot-fx="focus" data-croot-view="20deg 65deg 3.4m" data-croot-view-target="0m 3.6m 0m"><b>Hidung</b> membelah udara.</li>
+          <li data-croot-fragment data-croot-fx="focus" data-croot-view="0deg 86deg 2.6m" data-croot-view-target="0m 2.35m 0m"><b>Jendela</b> di badan utama.</li>
+          <li data-croot-fragment data-croot-fx="focus" data-croot-view="60deg 118deg 4m" data-croot-view-target="0m 0.5m 0m"><b>Nosel dan sirip</b>, dilihat dari bawah.</li>
+        </ul>
+      </div>
+      <model-viewer src="roket.glb" alt="Model roket sederhana dengan hidung dan sirip merah" camera-orbit="35deg 78deg 9m" min-camera-orbit="auto auto 1m" max-camera-orbit="auto 180deg 12m" camera-controls disable-zoom shadow-intensity="1" exposure="1.1"></model-viewer>
+      <aside class="croot-notes"><p>Tiga klik: hidung, jendela, nosel. Model juga bisa diputar dengan mouse.</p></aside>
+    </section>
+
+    <section class="croot-node slide split t-2" id="lapisan" data-croot-step="4">
+      <div>
+        <p class="eyebrow"><b>03</b> Lapisan</p>
+        <h2>Dari daftar jadi diagram.</h2>
+        <p class="sub">Susunan crootss sendiri. Hanya <code>&lt;ol class="layers"&gt;</code>, tanpa gambar.</p>
+      </div>
+      <ol class="layers">
+        <li data-croot-fragment="4"><b>Slide</b> HTML yang kamu tulis</li>
+        <li data-croot-fragment="3"><b>Tema</b> warna, huruf, diagram</li>
+        <li data-croot-fragment="2"><b>crootss</b> kamera dan urutan</li>
+        <li data-croot-fragment="1"><b>Browser</b> CSS 3D transforms</li>
+      </ol>
+      <aside class="croot-notes"><p>Empat klik, dari pelat paling bawah ke atas.</p></aside>
+    </section>
+
+    <section class="croot-node slide t-2" id="susunan" data-croot-step="5">
+      <p class="eyebrow"><b>04</b> Susunan</p>
+      <h2>Ganti ruangnya, isinya tetap.</h2>
+      <p class="sub">Pilih susunan, lalu tekan → atau <kbd>Esc</kbd>.</p>
+      <p class="actions">
+        <button class="btn" data-layout="ring">ring</button>
+        <button class="btn ghost" data-layout="helix">helix</button>
+        <button class="btn ghost" data-layout="tunnel">tunnel</button>
+        <button class="btn ghost" data-layout="stairs">stairs</button>
+        <button class="btn ghost" data-layout="grid">grid</button>
+      </p>
+      <div class="panel"><pre><code>&lt;main class="croot-viewport" data-croot
+      data-croot-layout="<b id="nama-susunan">ring</b>"&gt;</code></pre></div>
+      <aside class="croot-notes"><p>Coba tunnel, lalu maju dua slide: kamera menembus slide yang sudah lewat.</p></aside>
+    </section>
+
+    <section class="croot-node slide t-1" id="panggung" data-croot-step="6">
+      <p class="eyebrow"><b>05</b> Panggung</p>
+      <h2>Siap dibawa ke depan penonton.</h2>
+      <div class="cols">
+        <div><span class="key">P</span><p><b>Presenter</b><br>Slide berikutnya, catatan, dan sisa waktu.</p></div>
+        <div><span class="key">L</span><p><b>Laser</b><br>Titik merah mengikuti mouse.</p></div>
+        <div><span class="key">B</span><p><b>Layar hitam</b><br>Perhatian kembali ke pembicara.</p></div>
+        <div><span class="key">F</span><p><b>Layar penuh</b><br>Tekan lagi untuk keluar.</p></div>
+      </div>
+      <aside class="croot-notes"><p>Tekan P kalau jendela ini belum terbuka.</p></aside>
+    </section>
+
+    <section class="croot-node slide center t-3" id="mulai-sendiri" data-croot-step="7">
+      <h2>Buat punyamu.</h2>
+      <p class="sub">Halaman ini HTML biasa. Lihat sumbernya, salin, lalu ganti isinya.</p>
+      <p class="actions">
+        <a class="btn" href="../docs/3d/">Panduan 3D</a>
+        <a class="btn ghost" href="https://github.com/crootss/crootss.github.io/tree/main/3d">Lihat sumber</a>
+      </p>
+      <aside class="croot-notes"><p>Tutup dengan tautan panduan.</p></aside>
+    </section>
+
+  </div>
+</main>
+
+<nav class="hud" aria-label="Navigasi presentasi">
+  <button class="hud-btn" data-act="prev" aria-label="Sebelumnya">←</button>
+  <span class="hud-pos" aria-hidden="true"></span>
+  <button class="hud-btn" data-act="next" aria-label="Berikutnya">→</button>
+  <button class="hud-btn" data-act="overview">Overview</button>
+  <button class="hud-btn" data-act="presenter">Presenter</button>
+</nav>
+
+<script type="module" src="deck.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/crootss/crootss@v0.7.0/croot-model.min.js"></script>
+</body>
+</html>
